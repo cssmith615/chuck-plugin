@@ -1,8 +1,12 @@
 {
   "name": "chuck",
-  "description": "Chuck — visual configurator and decision logger for chuck-core. Generates manifest.json setup and chuck decide commands through interactive HTML playgrounds.",
+  "description": "Smart context injection for Claude Code. Injects only relevant rules per prompt, remembers architectural decisions, and catches contradictions in real-time. No bloated CLAUDE.md — just the right context at the right time.",
+  "version": "0.4.0",
   "author": {
     "name": "Chuck Smith",
     "email": "cssmith615@gmail.com"
-  }
+  },
+  "homepage": "https://github.com/cssmith615/chuck",
+  "repository": "https://github.com/cssmith615/chuck-plugin",
+  "license": "Apache-2.0"
 }

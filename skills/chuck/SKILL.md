@@ -1,11 +1,11 @@
 ---
 name: chuck
-description: Creates interactive HTML playgrounds for Chuck — the Claude Code context injection tool. Use when the user wants to configure Chuck visually, build a manifest.json, or log an architectural decision through a form interface.
+description: Creates interactive HTML playgrounds for Chuck setup and decision logging. Use when the user wants to visually configure Chuck, generate a manifest.json, or log an architectural decision through a form interface.
 ---
 
 # Chuck Playground Builder
 
-Chuck is a Claude Code tool that injects the right rules and decisions into context automatically. This skill creates two HTML playgrounds that make Chuck setup and decision logging visual and approachable.
+Chuck is a Claude Code plugin that injects the right rules and decisions into context automatically. This skill creates two HTML playgrounds for visual setup and decision logging.
 
 ## When to use this skill
 
@@ -17,42 +17,30 @@ Chuck is a Claude Code tool that injects the right rules and decisions into cont
 ## Playgrounds
 
 ### 1. Chuck Setup Wizard
-Load `templates/setup-wizard.md` and build the playground.
-
-Use when: user wants to generate a manifest.json for their project.
+Build using `templates/setup-wizard.md`.
 
 Controls:
-- Stack checkboxes: React, TypeScript, React Native, Expo, Supabase, Git, Node, Python, Vue, Next.js, Claude API
+- Stack checkboxes: React, TypeScript, React Native, Expo, Supabase, Git, Node.js, Python, Vue, Next.js, Claude API, Testing
 - Token budget slider: 500–4000 (default 2000)
 - Devmode toggle (default off)
-- GLOBAL rules textarea (short always-on rules)
+- GLOBAL rules textarea
 
-Preview: live syntax-highlighted manifest.json that updates on every change.
-
-Prompt output: the complete manifest.json content, ready to paste into `.chuck/manifest.json`.
+Preview: live syntax-highlighted manifest.json.
+Output: complete manifest.json — paste into `.chuck/manifest.json`.
 
 ### 2. Chuck Decision Logger
-Load `templates/decision-logger.md` and build the playground.
-
-Use when: user wants to log an architectural decision to the Chuck Decision Ledger.
+Build using `templates/decision-logger.md`.
 
 Controls:
-- Decision text input
-- Rejected alternatives (tag chips — add/remove)
-- Reason textarea
-- Constraints (tag chips)
-- Tags (tag chips)
-- Project name input
+- Decision text, rejected alternatives (tag chips), reason, constraints (tag chips), tags (tag chips), project name
 
-Preview: live JSON decision entry + the formatted injection one-liner (what Claude will see).
+Preview: live decision JSON + formatted injection one-liner.
+Output: pre-filled `chuck decide` command.
 
-Prompt output: the pre-filled `chuck decide` command, ready to paste into terminal.
-
-## Core requirements (both playgrounds)
+## Core requirements
 
 - Single HTML file. Inline all CSS and JS. No external dependencies.
-- Live preview. Updates instantly on every control change.
+- Live preview — updates instantly on every control change.
 - Copy button with "Copied!" feedback.
-- Dark theme (#080810 background, #7C3AED purple accent — Chuck's color palette).
-- Sensible defaults. Looks useful on first load.
+- Dark theme: background #080810, accent #7C3AED.
 - After writing the HTML file, run `open <filename>.html` to launch in browser.

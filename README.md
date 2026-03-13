@@ -1,52 +1,89 @@
-# Chuck Plugin — Visual Configurator for Claude Code
+# Chuck — Smart Context for Claude Code
 
-> Interactive HTML playgrounds for [chuck-core](https://www.npmjs.com/package/chuck-core) — the smart context injection tool for Claude Code.
+> Give Claude the right rules at the right time. Nothing more.
 
-This plugin adds two visual tools to Claude Code via the Playground plugin system:
+Chuck is a Claude Code plugin that automatically injects relevant rules into each prompt, remembers your architectural decisions, and catches contradictions in real-time — without a bloated `CLAUDE.md`.
 
 ---
 
-## Playgrounds
+## What Chuck does
 
-### Chuck Setup Wizard
-Visually configure your Chuck setup and generate a `manifest.json` — no JSON hand-editing required.
+**Context injection** — Reads your prompt, scores it against your domain rules using semantic matching (TF-IDF), and injects only what's relevant. React rules when building components. Git rules when committing. Nothing for unrelated prompts.
 
-- Select your tech stack (React, TypeScript, React Native, Expo, Supabase, Git, and more)
-- Adjust token budget and settings
-- Live syntax-highlighted manifest.json preview
-- Copy button — paste directly into `.chuck/manifest.json`
-- Presets: React Native App, Web Full-Stack, Python API
+**Decision Ledger** — Stores architectural decisions with reasoning (`use Zustand, not Redux — boilerplate`) and automatically injects them when the topic surfaces. Claude never re-suggests what you already rejected.
 
-### Chuck Decision Logger
-Log architectural decisions to Chuck's Decision Ledger through a visual form.
-
-- Fill in decision, rejected alternatives, reason, constraints, tags
-- Live preview: decision JSON + the formatted one-liner Claude will see
-- Copy button — outputs the pre-filled `chuck decide` command
-- Auto-generates the decision ID from your decision text
+**Quality Monitor** — Watches every Write/Edit and warns immediately if Claude starts writing code that contradicts an active decision. Zero tokens when clean, ~30–50t only on contradiction.
 
 ---
 
 ## Installation
 
-Install [chuck-core](https://www.npmjs.com/package/chuck-core) first:
+Install this plugin through the Claude Code plugin manager. Chuck requires Python 3.
+
+After installing, initialize Chuck in your project:
 
 ```bash
 npm install -g chuck-core
 chuck init
-chuck install-hook
 ```
-
-Then add this plugin to your Claude Code configuration.
 
 ---
 
-## What is Chuck?
+## Setup
 
-Chuck is a Claude Code hook that injects only the rules Claude needs for each prompt — React rules when building components, Git rules when committing. It also maintains a Decision Ledger so Claude never re-suggests what you already rejected.
+After `chuck init`, your project will have a `.chuck/` directory:
+
+```
+.chuck/
+├── manifest.json       # Domain config and token budget
+├── domains/            # Rule files per domain
+├── decisions/          # Architectural decision records
+└── sessions/           # Local usage data (gitignored)
+```
+
+### Visual setup (recommended)
+
+Use the built-in Chuck Setup Wizard to generate your `manifest.json` visually — select your stack, adjust the token budget, and copy the result.
+
+### Log a decision
+
+```bash
+chuck decide "Use Zustand for state management" --tags state,react
+# Prompts for rejected alternatives and reason
+```
+
+---
+
+## Commands
+
+```bash
+chuck init              # Auto-detect stack and generate starter rules
+chuck list              # Show active domains and token costs
+chuck stats             # See which rules are firing
+chuck suggest           # Get suggestions based on unmatched prompts
+chuck sync              # Push/pull rules via git
+chuck decide            # Log and manage architectural decisions
+chuck decide:audit      # Find stale decisions that never fired
+chuck compact           # Generate session handoff brief
+```
+
+---
+
+## Playgrounds
+
+This plugin includes two interactive HTML tools:
+
+**Chuck Setup Wizard** (`/chuck:setup-wizard`) — visually configure your `manifest.json`. Pick your stack, set token budget, copy the result.
+
+**Chuck Decision Logger** (`/chuck:decision-logger`) — log decisions through a form. Fill in decision, rejected alternatives, and reason. Copies the pre-filled `chuck decide` command.
+
+---
+
+## Links
 
 - **chuck-core on npm** — `npm install -g chuck-core`
 - **GitHub** — https://github.com/cssmith615/chuck
+- **Plugin repo** — https://github.com/cssmith615/chuck-plugin
 
 ---
 
